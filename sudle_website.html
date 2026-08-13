@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudle — Drift Into Mystery</title>
+<style>
+:root{
+  --navy:#081b3a; --blue:#8fdcff; --mint:#c8ffe9; --ice:#effcff;
+  --ink:#071427; --glass:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ice);background:linear-gradient(180deg,#06162f 0%,#0b3155 48%,#061a32 100%);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6%;background:rgba(4,16,34,.55);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08)
+}
+.logo{font-weight:900;letter-spacing:.12em;font-size:1.35rem}
+.navlinks{display:flex;gap:22px;font-size:.9rem}
+.navlinks a{opacity:.8}.navlinks a:hover{opacity:1;color:var(--mint)}
+.hero{
+  min-height:100vh;display:grid;place-items:center;text-align:center;padding:110px 6% 60px;
+  position:relative;isolation:isolate;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(circle at 50% 35%,rgba(143,220,255,.2),transparent 32%),
+             radial-gradient(circle at 15% 80%,rgba(200,255,233,.12),transparent 28%);
+}
+.mist{position:absolute;inset:auto -10% 0;height:42%;z-index:-1;opacity:.22;
+  background:radial-gradient(ellipse,white,transparent 65%);filter:blur(35px);
+}
+.sudle{
+  width:190px;height:235px;margin:0 auto 28px;position:relative;
+  animation:float 4s ease-in-out infinite;
+}
+.shell{
+  position:absolute;left:15px;top:25px;width:160px;height:190px;border-radius:48% 52% 45% 55%;
+  background:linear-gradient(145deg,#123f77,#06162f 75%);
+  box-shadow:inset -12px -18px 30px rgba(0,0,0,.4),inset 10px 10px 25px rgba(143,220,255,.15),0 25px 60px rgba(0,0,0,.3);
+}
+.body{
+  position:absolute;left:50px;top:73px;width:90px;height:112px;border-radius:48% 48% 44% 44%;
+  background:linear-gradient(145deg,#c8f4ff,#7dcff0);box-shadow:inset -10px -10px 18px rgba(22,104,143,.2);
+}
+.eye{position:absolute;top:38px;width:20px;height:28px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(7,20,39,.12)}
+.eye:after{content:"";position:absolute;width:9px;height:13px;border-radius:50%;background:#06162f;left:6px;top:7px}
+.e1{left:67px}.e2{right:67px}
+.orb{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(220,250,255,.32);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 18px rgba(143,220,255,.6);top:100px}
+.o1{left:4px}.o2{right:4px}
+.hero h1{font-size:clamp(3rem,9vw,7rem);margin:0;line-height:.9;letter-spacing:-.06em}
+.hero p{max-width:650px;margin:22px auto 30px;color:#c6e9f6;font-size:1.08rem;line-height:1.7}
+.btn{
+  display:inline-block;padding:14px 22px;border-radius:999px;background:var(--mint);color:#06213a;
+  font-weight:800;margin:5px;transition:.2s;box-shadow:0 10px 30px rgba(200,255,233,.15)
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(200,255,233,.25)}
+.btn.alt{background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.15)}
+section{padding:95px 6%;max-width:1200px;margin:auto}
+.kicker{color:var(--mint);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:800}
+h2{font-size:clamp(2.2rem,5vw,4rem);margin:8px 0 35px;letter-spacing:-.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.15)
+}
+.card h3{margin:8px 0;font-size:1.3rem}.card p{color:#b8d9e7;line-height:1.6}
+.icon{font-size:2rem}
+.deck{
+  display:flex;align-items:center;justify-content:center;min-height:260px;
+  perspective:800px;position:relative
+}
+.playing-card{
+  width:145px;height:205px;border-radius:14px;background:#f7ffff;color:#071427;
+  border:7px solid #d7f6ff;box-shadow:0 18px 45px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;font-size:4rem;font-weight:900;
+  transform:rotate(-7deg);transition:.5s
+}
+.playing-card:nth-child(2){position:absolute;transform:rotate(8deg) translate(55px,4px);background:#102f57;color:#c8ffe9}
+.deck:hover .playing-card:first-child{transform:rotate(-14deg) translate(-15px,-8px)}
+.deck:hover .playing-card:nth-child(2){transform:rotate(14deg) translate(65px,-8px)}
+.store{grid-template-columns:repeat(3,1fr)}
+.product{overflow:hidden;padding:0}.product-top{height:190px;display:grid;place-items:center;background:radial-gradient(circle,#174d79,#071a36)}
+.product-art{width:105px;height:145px;border-radius:12px;background:#f7ffff;color:#071427;display:grid;place-items:center;font-size:2.5rem;font-weight:900;box-shadow:0 18px 30px rgba(0,0,0,.3);transform:rotate(-7deg)}
+.product-body{padding:20px}.price{font-size:1.3rem;font-weight:900;color:var(--mint)}
+.buy{width:100%;border:0;cursor:pointer;margin-top:14px}
+.notice{text-align:center;margin-top:20px;color:#91b7c9;font-size:.85rem}
+footer{padding:50px 6%;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:#91b7c9}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(max-width:800px){.navlinks{display:none}.grid,.store{grid-template-columns:1fr}.hero{padding-top:120px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="#home">SUDLE</a>
+  <div class="navlinks">
+    <a href="#about">Sudle</a><a href="#cards">Cards</a><a href="#store">Store</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="mist"></div>
+  <div>
+    <div class="sudle" aria-label="A floating Sudle creature">
+      <div class="shell"></div><div class="body"></div>
+      <div class="eye e1"></div><div class="eye e2"></div>
+      <div class="orb o1"></div><div class="orb o2"></div>
+    </div>
+    <div class="kicker">A tiny mystery in a deep-blue shell</div>
+    <h1>Meet the Sudle.</h1>
+    <p>A shy little creature that floats through misty places, moves water like hands, and always seems to know something you don't.</p>
+    <a class="btn" href="#about">Explore Sudle</a>
+    <a class="btn alt" href="#store">Visit Store</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="kicker">01 · The creature</div>
+  <h2>Small. Strange. Sudle.</h2>
+  <div class="grid">
+    <article class="card"><div class="icon">🌊</div><h3>Water hands</h3><p>Sudles have no arms or legs. Instead, two tiny floating spheres of water help them pick things up and explore.</p></article>
+    <article class="card"><div class="icon">🐚</div><h3>Deep-blue shell</h3><p>The shell is rounded and natural, wrapping around the Sudle like a little mysterious home.</p></article>
+    <article class="card"><div class="icon">✨</div><h3>Quiet magic</h3><p>When a Sudle gets nervous, it can hide in its shell and hover just above the ground to drift away.</p></article>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="kicker">02 · Cardistry</div>
+  <h2>Shuffle the mystery.</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>The Sudle Deck</h3>
+      <p>A custom deck inspired by deep water, mist, and the strange little world of the Sudle.</p>
+      <a class="btn" href="#store">See deck</a>
+    </div>
+    <div class="deck"><div class="playing-card">S</div><div class="playing-card">✦</div></div>
+    <div class="card">
+      <h3>Sudle Shuffle</h3>
+      <p>Practice cuts, fans, displays, and your own signature Sudle flourish. Hover over the cards for a tiny preview.</p>
+      <a class="btn alt" href="#footer">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<section id="store">
+  <div class="kicker">03 · Mini store</div>
+  <h2>Take a little Sudle home.</h2>
+  <div class="grid store">
+    <article class="card product">
+      <div class="product-top"><div class="product-art">S</div></div>
+      <div class="product-body"><h3>Sudle Playing Deck</h3><p>Custom-inspired card deck.</p><div class="price">$14.99</div><button class="btn buy" onclick="addToCart('Sudle Playing Deck')">Add to cart</button></div>
+    </article>
+    <article class="card product">
+      <div class="product-top"><div class="product-art">★</div></div>
+      <div class="product-body"><h3>Sudle Bookmark</h3><p>Misty blue bookmark design.</p><div class="price">$4.99</div><button class="btn buy" onclick="addToCart('Sudle Bookmark')">Add to cart</button></div>
+    </article>
+    <article class="card product">
+      <div class="product-top"><div class="product-art">🌊</div></div>
+      <div class="product-body"><h3>Sudle Sticker</h3><p>A tiny mysterious companion.</p><div class="price">$2.99</div><button class="btn buy" onclick="addToCart('Sudle Sticker')">Add to cart</button></div>
+    </article>
+  </div>
+  <p class="notice" id="cart">Cart: empty</p>
+</section>
+</main>
+
+<footer id="footer">
+  <strong>SUDLE</strong><br><br>
+  Made for mysterious little ideas. 🌊<br><br>
+  <span>© 2026 Sudle</span>
+</footer>
+
+<script>
+let cart=[];
+function addToCart(item){
+  cart.push(item);
+  document.getElementById("cart").textContent =
+    "Cart: " + cart.length + " item" + (cart.length===1?"":"s") + " — " + cart.join(", ");
+}
+</script>
+</body>
+</html>
